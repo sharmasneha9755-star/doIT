@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useState } from 'react';
-import { AlertCircle, CheckCircle2, X } from 'lucide-react';
+import { CloseInkIcon, CompletedIcon, HighPriorityIcon } from '../components/SpiderIcons';
 
 const ToastContext = createContext(null);
 
@@ -33,9 +33,13 @@ export function ToastProvider({ children }) {
           <div key={toast.id} className="toast">
             <div className="toast-left">
               {toast.type === 'error' ? (
-                <AlertCircle size={16} color="var(--danger)" />
+                <span style={{ color: 'var(--danger)', display: 'grid' }}>
+                  <HighPriorityIcon size={16} />
+                </span>
               ) : (
-                <CheckCircle2 size={16} color="var(--success)" />
+                <span style={{ color: 'var(--success)', display: 'grid' }}>
+                  <CompletedIcon size={16} />
+                </span>
               )}
               <span>{toast.message}</span>
             </div>
@@ -58,7 +62,7 @@ export function ToastProvider({ children }) {
                 aria-label="Dismiss notification"
                 onClick={() => dismissToast(toast.id)}
               >
-                <X size={14} />
+                <CloseInkIcon size={14} />
               </button>
             </div>
           </div>

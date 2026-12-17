@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Check, Moon, Sun } from 'lucide-react';
+import { MoonInkIcon, SpiderLogoIcon, SunInkIcon } from './SpiderIcons';
+import { SpiderBackdrop } from './SpiderBackdrop';
 import { authApi } from '../api/client';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
@@ -92,6 +93,7 @@ export function AuthView({ onAuthSuccess }) {
 
   return (
     <div className="auth-page">
+      <SpiderBackdrop />
       <button
         type="button"
         className="icon-btn auth-theme-toggle"
@@ -99,23 +101,53 @@ export function AuthView({ onAuthSuccess }) {
         aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
         title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       >
-        {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        {theme === 'dark' ? <SunInkIcon size={16} /> : <MoonInkIcon size={16} />}
       </button>
 
-      <div className="auth-card">
-        <div className="auth-header">
-          <div className="auth-logo">
-            <span className="brand-icon">
-              <Check size={14} strokeWidth={2.5} />
-            </span>
-            <span>doIT</span>
+      <div className="auth-zine-shell">
+        <div className="auth-poster" aria-hidden="true">
+          <div className="auth-poster-art">
+            <img
+              src="/assets/theme/spider-eyes.jpg"
+              alt=""
+              className="auth-poster-eyes"
+            />
           </div>
-          <p className="auth-subtitle">
-            {mode === 'login'
-              ? 'Sign in to your focused workspace'
-              : 'Create an account to organize your tasks'}
-          </p>
+
+          <div className="auth-poster-copy">
+            <h2 className="auth-poster-title">
+              GET IT DONE.
+              <br />
+              ZERO NOISE.
+            </h2>
+            <p className="auth-poster-desc">
+              Fast, tactile task tracking with ink-sharp focus. No clutter, no fluff—just your daily hits.
+            </p>
+          </div>
+
+          <div className="auth-poster-stamp">
+            <img
+              src="/assets/theme/spider-sketch.jpg"
+              alt=""
+              className="auth-poster-sketch"
+            />
+          </div>
         </div>
+
+        <div className="auth-card">
+          <div className="auth-header">
+            <div className="auth-logo">
+              <span className="brand-icon">
+                <SpiderLogoIcon size={15} />
+              </span>
+              <span className="brand-wordmark">doIT</span>
+            </div>
+            <p className="auth-subtitle">
+              {mode === 'login'
+                ? 'Sign in to your focused workspace'
+                : 'Create an account to organize your tasks'}
+            </p>
+          </div>
 
         <div className="auth-tabs" role="tablist">
           <button
@@ -213,7 +245,7 @@ export function AuthView({ onAuthSuccess }) {
             </div>
           )}
 
-          <button type="submit" className="btn-primary" disabled={submitting}>
+          <button type="submit" className="btn-primary auth-submit-btn" disabled={submitting}>
             {submitting
               ? mode === 'login'
                 ? 'Signing in...'
@@ -223,6 +255,7 @@ export function AuthView({ onAuthSuccess }) {
                 : 'Create Account'}
           </button>
         </form>
+        </div>
       </div>
     </div>
   );

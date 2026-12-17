@@ -1,22 +1,22 @@
 import {
-  Calendar,
-  Check,
-  CheckCircle2,
-  Flag,
-  Folder,
-  Inbox,
-  LogOut,
-  Moon,
-  Sun,
-  X,
-} from 'lucide-react';
+  AllTasksIcon,
+  CategoryIcon,
+  CloseInkIcon,
+  CompletedIcon,
+  HighPriorityIcon,
+  LogoutInkIcon,
+  MoonInkIcon,
+  SpiderLogoIcon,
+  SunInkIcon,
+  TodayIcon,
+} from './SpiderIcons';
 import { useTheme } from '../context/ThemeContext';
 
 const SMART_VIEWS = [
-  { id: 'all', label: 'All Tasks', icon: Inbox },
-  { id: 'today', label: 'Today', icon: Calendar },
-  { id: 'completed', label: 'Completed', icon: CheckCircle2 },
-  { id: 'high', label: 'High Priority', icon: Flag },
+  { id: 'all', label: 'All Tasks', icon: AllTasksIcon },
+  { id: 'today', label: 'Today', icon: TodayIcon },
+  { id: 'completed', label: 'Completed', icon: CompletedIcon },
+  { id: 'high', label: 'High Priority', icon: HighPriorityIcon },
 ];
 
 function getInitials(name, email) {
@@ -39,6 +39,9 @@ export function Sidebar({
   onLogout,
 }) {
   const { theme, toggleTheme } = useTheme();
+  const totalTasks = counts.all ?? 0;
+  const completedTasks = counts.completed ?? 0;
+  const progressPct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
   const handleSelect = (view) => {
     onSelectView(view);
@@ -56,9 +59,9 @@ export function Sidebar({
         <div className="sidebar-brand">
           <div className="brand-mark">
             <span className="brand-icon">
-              <Check size={14} strokeWidth={2.5} />
+              <SpiderLogoIcon size={15} />
             </span>
-            <span>doIT</span>
+            <span className="brand-wordmark">doIT</span>
           </div>
           <button
             type="button"
@@ -66,8 +69,29 @@ export function Sidebar({
             onClick={onClose}
             aria-label="Close sidebar"
           >
-            <X size={16} />
+            <CloseInkIcon size={15} />
           </button>
+        </div>
+
+        <div className="sidebar-zine-card" aria-label="Daily progress">
+          <div className="sidebar-zine-banner">
+            <img src="/assets/theme/spider-eyes.jpg" alt="" />
+            <span className="sidebar-zine-issue">OPS // {progressPct}%</span>
+          </div>
+          <div className="sidebar-zine-body">
+            <div className="sidebar-zine-stats">
+              <span>Cleared</span>
+              <strong>
+                {completedTasks}/{totalTasks}
+              </strong>
+            </div>
+            <div className="sidebar-progress-track">
+              <div
+                className="sidebar-progress-fill"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
         </div>
 
         <div className="sidebar-section">
@@ -113,7 +137,7 @@ export function Sidebar({
                     onClick={() => handleSelect(viewKey)}
                   >
                     <span className="nav-item-left">
-                      <Folder size={15} />
+                      <CategoryIcon size={15} />
                       <span className="nav-item-label">{name}</span>
                     </span>
                     <span className="nav-count">{count}</span>
@@ -127,7 +151,7 @@ export function Sidebar({
         <div className="sidebar-footer">
           <button type="button" className="theme-toggle-btn" onClick={toggleTheme}>
             <span className="nav-item-left">
-              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              {theme === 'dark' ? <SunInkIcon size={15} /> : <MoonInkIcon size={15} />}
               <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
             </span>
           </button>
@@ -147,7 +171,7 @@ export function Sidebar({
               title="Log out"
               aria-label="Log out"
             >
-              <LogOut size={15} />
+              <LogoutInkIcon size={15} />
             </button>
           </div>
         </div>

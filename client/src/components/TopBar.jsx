@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Menu, Plus, Search, X } from 'lucide-react';
+import { CloseInkIcon, MenuInkIcon, PlusInkIcon, SearchInkIcon } from './SpiderIcons';
 
 const STATUS_FILTERS = [
   { id: 'all', label: 'All' },
@@ -52,11 +52,11 @@ export function TopBar({
           onClick={onOpenSidebar}
           aria-label="Open navigation menu"
         >
-          <Menu size={18} />
+          <MenuInkIcon size={18} />
         </button>
 
         <div className="search-box">
-          <Search size={14} className="search-icon" />
+          <SearchInkIcon size={14} className="search-icon" />
           <input
             ref={searchRef}
             type="text"
@@ -74,7 +74,7 @@ export function TopBar({
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
             >
-              <X size={13} />
+              <CloseInkIcon size={13} />
             </button>
           ) : (
             <span className="search-kbd">/</span>
@@ -110,7 +110,7 @@ export function TopBar({
         </div>
 
         <button type="button" className="btn-primary" onClick={onNewTask}>
-          <Plus size={15} />
+          <PlusInkIcon size={15} />
           <span>New Task</span>
         </button>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { CloseInkIcon } from './SpiderIcons';
 import { toDateInputValue } from '../utils/date';
 
 const PRIORITIES = ['low', 'medium', 'high'];
@@ -104,7 +104,7 @@ export function TaskDrawer({ isOpen, task, categories, onClose, onSave }) {
             onClick={onClose}
             aria-label="Close drawer"
           >
-            <X size={16} />
+            <CloseInkIcon size={15} />
           </button>
         </div>
 

@@ -1,20 +1,27 @@
-import { Calendar, Check, Pencil, Trash2 } from 'lucide-react';
+import {
+  CalendarInkIcon,
+  CheckInkIcon,
+  EditInkIcon,
+  HighPriorityIcon,
+  TrashInkIcon,
+} from './SpiderIcons';
 import { formatDueDate, isOverdue } from '../utils/date';
 
 export function TaskRow({ task, onToggle, onEdit, onDelete }) {
   const completed = task.status === 'completed';
   const overdue = isOverdue(task.due_date, task.status);
   const formattedDate = formatDueDate(task.due_date);
+  const isHigh = task.priority === 'high' && !completed;
 
   return (
-    <div className={`task-row ${completed ? 'completed' : ''}`}>
+    <div className={`task-row ${completed ? 'completed' : ''} ${isHigh ? 'is-high' : ''}`}>
       <button
         type="button"
         className={`task-checkbox ${completed ? 'checked' : ''}`}
         onClick={() => onToggle(task)}
         aria-label={completed ? `Mark "${task.title}" as pending` : `Mark "${task.title}" as completed`}
       >
-        {completed && <Check size={11} strokeWidth={3} />}
+        {completed && <CheckInkIcon size={12} />}
       </button>
 
       <div className="task-body" onClick={() => onEdit(task)}>
@@ -24,7 +31,11 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }) {
         <div className="task-meta">
           {task.priority && (
             <span className={`priority-badge ${task.priority}`}>
-              <span className="priority-dot" />
+              {task.priority === 'high' ? (
+                <HighPriorityIcon size={10} />
+              ) : (
+                <span className="priority-dot" />
+              )}
               {task.priority}
             </span>
           )}
@@ -33,7 +44,7 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }) {
 
           {formattedDate && (
             <span className={`due-date ${overdue ? 'overdue' : ''}`}>
-              <Calendar size={11} />
+              <CalendarInkIcon size={11} />
               <span>{overdue ? `Overdue · ${formattedDate}` : formattedDate}</span>
             </span>
           )}
@@ -48,7 +59,7 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }) {
           aria-label={`Edit "${task.title}"`}
           title="Edit task"
         >
-          <Pencil size={14} />
+          <EditInkIcon size={14} />
         </button>
         <button
           type="button"
@@ -57,7 +68,7 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }) {
           aria-label={`Delete "${task.title}"`}
           title="Delete task"
         >
-          <Trash2 size={14} />
+          <TrashInkIcon size={14} />
         </button>
       </div>
     </div>

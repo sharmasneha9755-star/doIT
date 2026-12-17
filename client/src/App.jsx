@@ -4,6 +4,7 @@ import { AuthView } from './components/AuthView';
 import { EmptyState } from './components/EmptyState';
 import { Sidebar } from './components/Sidebar';
 import { SkeletonList } from './components/SkeletonList';
+import { SpiderBackdrop } from './components/SpiderBackdrop';
 import { TaskDrawer } from './components/TaskDrawer';
 import { TaskRow } from './components/TaskRow';
 import { TopBar } from './components/TopBar';
@@ -277,6 +278,8 @@ function WorkspaceApp() {
       />
 
       <main className="app-main">
+        <SpiderBackdrop />
+
         <TopBar
           search={search}
           onSearchChange={setSearch}
@@ -291,9 +294,12 @@ function WorkspaceApp() {
         <div className="workspace-scroll">
           <div className="workspace-container">
             <div className="view-header">
-              <h1 className="view-title">{viewTitle}</h1>
+              <div className="view-title-wrap">
+                <span className="view-eyebrow">// ACTIVE DISPATCH</span>
+                <h1 className="view-title">{viewTitle}</h1>
+              </div>
               <span className="view-subtitle">
-                {filteredTasks.length} {filteredTasks.length === 1 ? 'task' : 'tasks'}
+                {filteredTasks.length} {filteredTasks.length === 1 ? 'TASK' : 'TASKS'}
               </span>
             </div>
 
